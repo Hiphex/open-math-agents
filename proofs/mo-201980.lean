@@ -2,11 +2,9 @@ import OMAStatements.S_mo_201980
 
 -- Completing two squares bounds each coordinate independently of the exponent.
 theorem B (x y z : ℕ) (h : x ^ 4 + y ^ 4 + z ^ 4 ≤ 8 * x * y * z) : z ≤ 2 := by
-  have hz : z ^ 4 ≤ 8 * z ^ 2 := by
-    nlinarith [two_mul_le_add_sq (x ^ 2) (y ^ 2), two_mul_le_add_sq (x * y) (2 * z)]
-  by_contra! L
-  have w := Nat.pow_le_pow_left L 2
-  nlinarith [Nat.mul_le_mul_right (z ^ 2) w]
+  by_contra! hz
+  nlinarith [two_mul_le_add_sq (x ^ 2) (y ^ 2), two_mul_le_add_sq (x * y) (2 * z),
+    Nat.mul_le_mul_right (z ^ 2) (Nat.pow_le_pow_left hz 2)]
 
 theorem OMA.disproof : ¬ (type_of% @OMA.S_mo_201980.main) := by
   rintro ⟨k, hk, n, hn, x, y, z, hx, hy, hz, eq⟩
